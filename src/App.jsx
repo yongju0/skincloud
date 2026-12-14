@@ -20,51 +20,94 @@ const BRAND_NOTICE =
 const INSTAGRAM_URL = "https://www.instagram.com/skincloud.kr/";
 const CONTACT_EMAIL = "skincloud.kr@gmail.com";
 
-/* ---------- 1. 설문 10문항 (축: O 유분, H 수분, S 민감도, E 생활환경) ---------- */
+/* ---------- 1. 설문 10문항 (축: O 유분, H 수분, S 민감도, E 생활환경) ----------
+   texts: 같은 지표를 다른 일상 상황으로 묻는 진술문 A·B·C. 축·가중치·방향은 문항 단위로 공통 */
 const QUESTIONS = [
-  { id: "O1", axis: "O", w: 1.5, dir: 1, text: "세안 후 2~3시간만 지나도 이마와 코에 기름기가 번들거린다." },
-  { id: "H1", axis: "H", w: 1.5, dir: -1, text: "세안 후 아무것도 바르지 않으면 10분 안에 얼굴이 팽팽하게 당긴다." },
-  { id: "S1", axis: "S", w: 1.5, dir: 1, text: "새 화장품을 바르면 따갑거나 얼굴이 붉어지는 경우가 종종 있다." },
-  { id: "E1", axis: "E", w: 1.2, dir: 1, text: "하루 중 야외에서 햇빛을 직접 쬐는 시간이 1~2시간 이상 된다." },
-  { id: "H2", axis: "H", w: 1.2, dir: -1, text: "겉에는 기름기가 도는데, 피부 안쪽은 건조하고 푸석한 느낌이 든다." },
-  { id: "S2", axis: "S", w: 1.2, dir: 1, text: "환절기나 바람 부는 날에는 평소 쓰던 제품도 피부에 잘 안 받는다." },
-  { id: "O2", axis: "O", w: 1.0, dir: 1, text: "오후가 되면 볼이나 턱까지 유분기가 올라와 손으로 만지면 미끈거린다." },
-  { id: "H3", axis: "H", w: 1.0, dir: 1, text: "로션이나 크림을 한 번만 발라도 저녁까지 건조함 없이 촉촉하다." },
-  { id: "S3", axis: "S", w: 1.0, dir: -1, text: "성분이 강한 각질 제거제나 기능성 제품을 써도 별다른 자극이 없다." },
-  /* 선택지형 문항: v는 척도 문항과 같은 -3~3 점수, dryAir는 냉난방 노출 여부 */
   {
-    id: "E2",
-    axis: "E",
-    w: 1.0,
-    dir: 1,
-    text: "요즘 나의 수면과 생활 환경에 가장 가까운 것은?",
-    options: [
-      { id: "good", v: -3, label: "잠은 충분하고 냉난방 바람도 거의 안 쐬어요" },
-      { id: "normal", v: 0, label: "수면도 실내 환경도 보통이에요" },
-      { id: "sleep", v: 2, label: "하루 수면 시간이 6시간 미만이에요" },
-      { id: "hvac", v: 2, label: "에어컨·히터 등 냉난방 실내 환경에 오래 있어요", dryAir: true },
-      { id: "both", v: 3, label: "잠도 부족하고 냉난방 환경에도 오래 있어요", dryAir: true },
+    id: "O1", axis: "O", w: 1.5, dir: 1,
+    texts: [
+      "세안 후 2~3시간만 지나도 이마와 코에 기름기가 번들거린다.",
+      "아침에 세안해도 점심 전이면 이마와 코가 번들거린다.",
+      "오전 중에 티슈로 이마와 코를 누르면 기름이 묻어난다.",
+    ],
+  },
+  {
+    id: "H1", axis: "H", w: 1.5, dir: -1,
+    texts: [
+      "세안 후 아무것도 바르지 않으면 10분 안에 얼굴이 팽팽하게 당긴다.",
+      "세수하고 스킨케어가 조금만 늦어져도 얼굴이 금세 당긴다.",
+      "샤워 후 바로 로션을 바르지 않으면 얼굴이 뻣뻣하게 조여 온다.",
+    ],
+  },
+  {
+    id: "S1", axis: "S", w: 1.5, dir: 1,
+    texts: [
+      "새 화장품을 바르면 따갑거나 얼굴이 붉어지는 경우가 종종 있다.",
+      "화장품을 바꾸면 피부가 따끔거리거나 빨개지곤 한다.",
+      "처음 쓰는 제품을 바르고 얼굴이 화끈거린 적이 여러 번 있다.",
+    ],
+  },
+  {
+    id: "E1", axis: "E", w: 1.2, dir: 1,
+    texts: [
+      "하루 중 야외에서 햇빛을 직접 쬐는 시간이 1~2시간 이상 된다.",
+      "이동이나 산책으로 햇빛 아래 있는 시간이 하루 1시간을 넘는다.",
+      "평소 낮에 1시간 넘게 야외 활동을 한다.",
+    ],
+  },
+  {
+    id: "H2", axis: "H", w: 1.2, dir: -1,
+    texts: [
+      "겉에는 기름기가 도는데, 피부 안쪽은 건조하고 푸석한 느낌이 든다.",
+      "얼굴이 번들거리는 날에도 속은 당기는 느낌이 든다.",
+      "피부 겉은 미끈한데 속은 바싹 마른 느낌이 자주 든다.",
+    ],
+  },
+  {
+    id: "S2", axis: "S", w: 1.2, dir: 1,
+    texts: [
+      "환절기나 바람 부는 날에는 평소 쓰던 제품도 피부에 잘 안 받는다.",
+      "계절이 바뀌면 잘 쓰던 제품도 갑자기 자극적으로 느껴진다.",
+      "찬바람이 부는 날이면 늘 쓰던 로션도 따갑게 느껴진다.",
+    ],
+  },
+  {
+    id: "O2", axis: "O", w: 1.0, dir: 1,
+    texts: [
+      "오후가 되면 볼이나 턱까지 유분기가 올라와 손으로 만지면 미끈거린다.",
+      "저녁 무렵이면 볼과 턱까지 기름기가 돌아 얼굴 전체가 번들거린다.",
+      "오후에 볼이나 턱을 만지면 손에 유분이 묻어난다.",
+    ],
+  },
+  {
+    id: "H3", axis: "H", w: 1.0, dir: 1,
+    texts: [
+      "로션이나 크림을 한 번만 발라도 저녁까지 건조함 없이 촉촉하다.",
+      "아침에 크림을 바르면 덧바르지 않아도 하루 종일 촉촉하다.",
+      "보습제를 한 번 바르면 저녁까지 얼굴이 당기지 않는다.",
+    ],
+  },
+  {
+    id: "S3", axis: "S", w: 1.0, dir: -1,
+    texts: [
+      "성분이 강한 각질 제거제나 기능성 제품을 써도 별다른 자극이 없다.",
+      "각질 제거 제품을 쓴 다음 날에도 피부가 편안하다.",
+      "기능성 성분이 진한 제품을 발라도 피부가 따갑지 않다.",
+    ],
+  },
+  {
+    id: "E2", axis: "E", w: 1.0, dir: 1,
+    texts: [
+      "하루 수면 시간이 6시간 미만인 날이 많다.",
+      "잠이 부족한 채로 하루를 시작하는 날이 많다.",
+      "늦게 잠들어 6시간도 못 자고 일어나는 날이 잦다.",
     ],
   },
 ];
 
-/* 냉난방 노출 시 수분 지수에 '수분 부족' 방향으로 더하는 가중치 (수분 지수가 약 14% 낮아짐) */
-const DRY_AIR_W = 0.6;
-const DRY_AIR_COMMENT =
-  "장시간 에어컨·히터 노출로 인해 피부 표면 수분이 빠르게 증발하는 환경이므로 수분 잠금(보습막) 성분이 중요해요.";
-
-const optionOf = (q, answer) => (q.options ? q.options.find((o) => o.id === answer) : undefined);
-
-/* 응답을 -3~3 점수로 변환. 선택지형으로 바뀌기 전에 저장된 숫자 응답도 그대로 사용 */
-function answerValue(q, answers) {
-  const a = answers[q.id];
-  const option = optionOf(q, a);
-  if (option) return option.v;
-  return typeof a === "number" ? a : 0;
-}
-
-function hasDryAir(answers) {
-  return QUESTIONS.some((q) => optionOf(q, answers[q.id])?.dryAir);
+/* 문항마다 진술문 하나를 무작위로 선택: { 문항 id: texts 인덱스 } */
+function drawVariants() {
+  return Object.fromEntries(QUESTIONS.map((q) => [q.id, Math.floor(Math.random() * q.texts.length)]));
 }
 
 /* 문항 내용·가중치는 고정, 노출 순서만 매번 섞음 (Fisher–Yates) */
@@ -131,7 +174,7 @@ function stageOf(axes) {
 /* 서브 배지: 민감도·생활환경 지수가 높을 때만 표시 */
 const CARE_TAGS = {
   S: { name: "민감 케어 필요", desc: "새 제품이나 계절 변화에 피부 컨디션이 쉽게 달라지는 편이라, 성분 수가 적고 순한 사용감의 제품과 보호막(장벽) 케어 성분을 우선 확인해요." },
-  E: { name: "자외선·생활 케어 필요", desc: "햇빛 노출, 수면 시간, 냉난방 바람 같은 생활환경 부담이 큰 편이라 자외선 차단과 데일리 환경 케어 성분을 함께 확인해요." },
+  E: { name: "자외선·생활 케어 필요", desc: "햇빛 노출, 수면 시간 같은 생활환경 부담이 큰 편이라 자외선 차단과 데일리 환경 케어 성분을 함께 확인해요." },
 };
 const CARE_STABLE = "새 제품과 생활환경 변화에 대한 반응도 안정적인 편이에요.";
 
@@ -267,18 +310,16 @@ function scoreAxes(answers) {
     let num = 0;
     let den = 0;
     for (const q of qs) {
-      const x = q.dir * answerValue(q, answers);
+      const x = q.dir * (answers[q.id] ?? 0);
       num += q.w * (x + 3);
       den += 6 * q.w;
     }
-    /* 냉난방 환경은 속건조 경향: 최저점(0점) 응답이 하나 더 있는 것처럼 계산 */
-    if (key === "H" && hasDryAir(answers)) den += 6 * DRY_AIR_W;
     const pct = (num / den) * 100;
     let high = pct >= 50;
     if (Math.abs(pct - 50) < 1e-9) {
       /* 정확히 50%: 그 축에서 가중치가 가장 큰 문항의 응답 방향, 중립이면 높음 */
       const top = qs.reduce((a, b) => (b.w > a.w ? b : a));
-      const x = top.dir * answerValue(top, answers);
+      const x = top.dir * (answers[top.id] ?? 0);
       high = x >= 0;
     }
     result[key] = { pct, display: Math.round(pct), high };
@@ -528,17 +569,18 @@ const store = {
 /* ---------- 내 결과 저장·복원 (인앱 브라우저에서 나갔다 와도 결과 유지) ---------- */
 const NAME_KEY = "friday_nickname";
 const SESSION_KEY = "skincloud_session";
+const LEGACY_E2 = { good: -3, normal: 0, sleep: 2, hvac: 2, both: 3 };
 
 /* 문항이 바뀌었거나 값이 손상된 기록은 무시하고 첫 화면부터 시작 */
 function loadSession() {
   const s = store.get(SESSION_KEY, null);
   if (!s || typeof s !== "object" || !s.answers) return null;
-  const valid = QUESTIONS.every((q) => {
-    const a = s.answers[q.id];
-    return Boolean(optionOf(q, a)) || (Number.isInteger(a) && Math.abs(a) <= 3);
-  });
+  const answers = { ...s.answers };
+  /* 이전 버전에서 선택지로 저장된 E2 응답은 같은 점수의 척도 값으로 변환 */
+  if (Object.hasOwn(LEGACY_E2, answers.E2)) answers.E2 = LEGACY_E2[answers.E2];
+  const valid = QUESTIONS.every((q) => Number.isInteger(answers[q.id]) && Math.abs(answers[q.id]) <= 3);
   if (!valid) return null;
-  return { answers: s.answers, name: typeof s.name === "string" ? s.name : "", screen: s.screen === "recommend" ? "recommend" : "result" };
+  return { answers, name: typeof s.name === "string" ? s.name : "", screen: s.screen === "recommend" ? "recommend" : "result" };
 }
 
 /* 친구 링크로 들어와 테스트를 마친 뒤 새로고침해도 내 결과가 열리도록 주소에서 공유 파라미터 제거 */
@@ -573,16 +615,19 @@ function SiteFooter({ notify }) {
         <b>SkinCloud</b> · 전성분 데이터 매칭 서비스
       </p>
       <p className="foot-row">
-        Instagram
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-          @skincloud.kr
-        </a>
-      </p>
-      <p className="foot-row">
-        Contact
-        <a href={`mailto:${CONTACT_EMAIL}`} onClick={copyEmail}>
-          {CONTACT_EMAIL}
-        </a>
+        <span>
+          Instagram{" "}
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+            @skincloud.kr
+          </a>
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>
+          문의{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} onClick={copyEmail}>
+            {CONTACT_EMAIL}
+          </a>
+        </span>
       </p>
       <p className="foot-notice">{BRAND_NOTICE}</p>
     </footer>
@@ -866,7 +911,7 @@ function Intro({ name, setName, onStart, referral, notify }) {
   );
 }
 
-function Survey({ order, answers, setAnswer, index, setIndex, onDone }) {
+function Survey({ order, variants, answers, setAnswer, index, setIndex, onDone }) {
   const q = QUESTIONS[order[index]];
   const selected = answers[q.id];
   const progress = ((index + (selected !== undefined ? 1 : 0)) / QUESTIONS.length) * 100;
@@ -899,37 +944,25 @@ function Survey({ order, answers, setAnswer, index, setIndex, onDone }) {
       </div>
 
       <div className="card q-card" key={q.id}>
-        <p className="q-text">{q.text}</p>
-        {q.options ? (
-          <div className="opts" role="radiogroup" aria-label="선택지">
-            {q.options.map((o) => (
-              <button key={o.id} role="radio" aria-checked={selected === o.id} className={`opt ${selected === o.id ? "on" : ""}`} onClick={() => choose(o.id)}>
-                {o.label}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <>
-            <div className="scale" role="radiogroup" aria-label="응답 척도">
-              {SCALE.map((s) => (
-                <button
-                  key={s.v}
-                  role="radio"
-                  aria-checked={selected === s.v}
-                  aria-label={s.v > 0 ? `그렇다 ${s.v}단계` : s.v < 0 ? `그렇지 않다 ${-s.v}단계` : "중립"}
-                  className={`dot-hit ${s.tone} ${selected === s.v ? "on" : ""}`}
-                  onClick={() => choose(s.v)}
-                >
-                  <span className="dot" style={{ width: s.size, height: s.size }} />
-                </button>
-              ))}
-            </div>
-            <div className="scale-labels">
-              <span className="agree-t">그렇다</span>
-              <span className="disagree-t">그렇지 않다</span>
-            </div>
-          </>
-        )}
+        <p className="q-text">{q.texts[variants[q.id]]}</p>
+        <div className="scale" role="radiogroup" aria-label="응답 척도">
+          {SCALE.map((s) => (
+            <button
+              key={s.v}
+              role="radio"
+              aria-checked={selected === s.v}
+              aria-label={s.v > 0 ? `그렇다 ${s.v}단계` : s.v < 0 ? `그렇지 않다 ${-s.v}단계` : "중립"}
+              className={`dot-hit ${s.tone} ${selected === s.v ? "on" : ""}`}
+              onClick={() => choose(s.v)}
+            >
+              <span className="dot" style={{ width: s.size, height: s.size }} />
+            </button>
+          ))}
+        </div>
+        <div className="scale-labels">
+          <span className="agree-t">그렇다</span>
+          <span className="disagree-t">그렇지 않다</span>
+        </div>
       </div>
 
       {index === QUESTIONS.length - 1 && selected !== undefined && (
@@ -1161,7 +1194,7 @@ function ScreenHeader({ onRestart }) {
   );
 }
 
-function Result({ type, axes, dryAir, name, setName, topScore, onRecommend, onShare, onStory, onRestart, notify }) {
+function Result({ type, axes, name, setName, topScore, onRecommend, onShare, onStory, onRestart, notify }) {
   return (
     <div className="screen">
       <ScreenHeader onRestart={onRestart} />
@@ -1198,12 +1231,6 @@ function Result({ type, axes, dryAir, name, setName, topScore, onRecommend, onSh
             <span className="focus-text">{type.focus.join(" · ")}</span>
           </div>
           <p className="desc">{type.desc}</p>
-          {dryAir && (
-            <div className="env-point">
-              <p className="env-title">생활습관 및 환경 포인트</p>
-              <p className="env-text">{DRY_AIR_COMMENT}</p>
-            </div>
-          )}
           <div className="chips center">
             {type.keywords.map((k) => (
               <span className="chip" key={k}>
@@ -2103,6 +2130,7 @@ export default function App() {
   const [answers, setAnswers] = useState(saved ? saved.answers : {});
   const [index, setIndex] = useState(0);
   const [order, setOrder] = useState(() => shuffledOrder());
+  const [variants, setVariants] = useState(() => drawVariants());
   const [name, setNameState] = useState(() => (saved ? saved.name : store.get(NAME_KEY, "")));
   const [sharing, setSharing] = useState(false);
   const [toast, setToast] = useState("");
@@ -2146,12 +2174,13 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  /* 시작할 때마다 문항 노출 순서만 새로 섞음 */
+  /* 시작할 때만 문항 순서와 진술문을 새로 뽑고, 테스트가 끝날 때까지 고정 */
   const startSurvey = () => {
     setName(name.trim().slice(0, 10));
     setAnswers({});
     setIndex(0);
     setOrder(shuffledOrder());
+    setVariants(drawVariants());
     setRoutineTab("am");
     setScreen("survey");
   };
@@ -2189,14 +2218,13 @@ export default function App() {
       <main className="frame">
         {screen === "intro" && <Intro name={name} setName={setName} onStart={startSurvey} referral={referral} notify={notify} />}
         {screen === "survey" && (
-          <Survey order={order} answers={answers} setAnswer={setAnswer} index={index} setIndex={setIndex} onDone={() => setScreen("loading")} />
+          <Survey order={order} variants={variants} answers={answers} setAnswer={setAnswer} index={index} setIndex={setIndex} onDone={() => setScreen("loading")} />
         )}
         {screen === "loading" && <Loading name={name} onDone={showResult} />}
         {screen === "result" && (
           <Result
             type={type}
             axes={axes}
-            dryAir={hasDryAir(answers)}
             name={name}
             setName={setName}
             topScore={topScore}
@@ -2328,20 +2356,15 @@ h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .dot-hit.neutral.on .dot{background:#CBD5E1;border-color:transparent;box-shadow:0 0 0 5px rgba(148,163,184,.15)}
 .dot-hit.disagree.on .dot{background:#94A3B8;border-color:transparent;box-shadow:0 0 0 5px rgba(148,163,184,.18)}
 .dot-hit.on .dot{transform:scale(1.05)}
-.opts{display:grid;gap:8px;margin:0 4px}
-.opt{width:100%;min-height:52px;padding:12px 16px;border:1px solid rgba(15,23,42,.08);border-radius:14px;background:#fff;color:#333D4B;font:inherit;font-size:14.5px;font-weight:600;line-height:1.45;letter-spacing:-.02em;text-align:left;word-break:keep-all;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
-.opt:hover{background:#F8FAFC}
-.opt.on{border-color:#38BDF8;background:#F0F9FF;color:#0284C7}
-.opt:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
 .scale-labels{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:600;padding:0 8px}
 .agree-t{color:#0EA5E9}.disagree-t{color:#8B95A1}
 .site-foot{padding:0 12px;text-align:center;font-size:11.5px;line-height:1.5;color:#8B95A1;word-break:keep-all}
 .site-foot p{margin:0}
 .foot-name b{font-weight:700}
-.foot-row a{display:inline-block;margin-left:6px;padding:5px 0;color:#6B7684;font-weight:600;text-decoration:none}
+.site-foot .foot-row{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:6px;margin:0 -12px;font-size:clamp(9.5px,3.1vw,12px);letter-spacing:-.02em;white-space:nowrap}
+.foot-row a{display:inline-block;padding:5px 0;color:#6B7684;font-weight:600;text-decoration:none}
 .foot-row a:hover{text-decoration:underline}
 .foot-row a:focus-visible{outline:2px solid #3182F6;outline-offset:2px;border-radius:4px}
-.foot-row + .foot-row{margin-top:-4px}
 .site-foot .foot-notice{margin-top:4px}
 .disclaimer{position:sticky;z-index:2;margin:0;font-size:12px;line-height:1.5;color:#8B95A1;background:rgba(255,255,255,.96);border:1px solid rgba(15,23,42,.04);border-radius:16px;padding:8px 16px;text-align:center;box-shadow:0 2px 10px rgba(15,23,42,.03);word-break:keep-all}
 .screen > .top-bar + .disclaimer{top:8px}
@@ -2389,9 +2412,6 @@ h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .name-form input{width:150px;font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid #7DD3FC;border-radius:12px;text-align:center;background:#fff}
 .name-suffix{font-weight:700}
 .desc{font-size:15px;line-height:1.6;letter-spacing:-.01em;color:#333D4B;margin:0 0 16px;word-break:keep-all}
-.env-point{margin:0 0 16px;padding:14px 16px;border:1px solid rgba(15,23,42,.04);border-radius:16px;background:#F8FAFC;text-align:left;word-break:keep-all}
-.env-title{margin:0 0 4px;font-size:13px;font-weight:700;color:#0284C7}
-.env-text{margin:0;font-size:14px;line-height:1.6;color:#333D4B}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips.center{justify-content:center}
 .chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;font-size:12.5px;background:#F2F4F6;border:0;border-radius:999px;color:#333D4B;font-weight:600;line-height:1;white-space:nowrap}
