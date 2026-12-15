@@ -141,16 +141,16 @@ const AXES = [
 /* ---------- 2. 10단계 유수분 스펙트럼 (Level 1 극지성 ~ Level 10 극건성, Level 5 = 유수분 균형) ---------- */
 const STAGES = [
   null,
-  { no: 1, name: "극지성", range: "유분 80% 이상 · 수분 50% 이상", desc: "피지 분비가 매우 활발한 구간이에요. 가벼운 제형과 피지·유분 밸런스 성분 비중이 높은 제품이 매칭돼요." },
-  { no: 2, name: "지성", range: "유분 60~79% · 수분 50% 이상", desc: "유분이 많은 편이지만 수분도 충분한 구간이에요. 산뜻한 보습과 유분 밸런스 성분을 함께 매칭해요." },
-  { no: 3, name: "수분 부족 지성", range: "유분 75% 이상 · 수분 50% 미만", desc: "기름기는 많은데 속 수분은 부족한 구간이에요. 유분은 가볍게, 수분 공급 성분이 앞순위인 제품이 매칭돼요." },
-  { no: 4, name: "약지성 수부지", range: "유분 50~74% · 수분 50% 미만", desc: "기름기는 조금 있는 편이고 수분 부족이 더 두드러지는 구간이에요. 수분 공급과 보호막(장벽) 케어 성분 비중을 함께 봐요." },
-  { no: 5, name: "중성 (유수분 균형)", range: "유분 60% 미만 · 수분 70% 이상", desc: "기름기와 건조함이 모두 적은 유수분 균형 구간이에요. 기본 보습과 데일리 케어 성분 위주로 매칭해요." },
+  { no: 1, name: "극지성", range: "유분 80% 이상 · 수분 50% 이상", desc: "피지(얼굴 기름) 분비가 매우 활발한 구간이에요. 가벼운 제형(바르는 느낌)과 피지·유분 밸런스(기름기 조절) 성분 비중이 높은 제품이 매칭돼요." },
+  { no: 2, name: "지성", range: "유분 60~79% · 수분 50% 이상", desc: "유분이 많은 편이지만 수분도 충분한 구간이에요. 산뜻한 보습과 유분 밸런스(기름기 조절) 성분을 함께 매칭해요." },
+  { no: 3, name: "수분 부족 지성", range: "유분 75% 이상 · 수분 50% 미만", desc: "기름기는 많은데 속 수분(피부 안쪽 촉촉함)은 부족한 구간이에요. 유분은 가볍게, 수분 공급 성분이 앞순위인 제품이 매칭돼요." },
+  { no: 4, name: "약지성 수부지", range: "유분 50~74% · 수분 50% 미만", desc: "수부지(수분 부족 지성) 구간이에요. 기름기는 조금 있는 편이고 수분 부족이 더 두드러지는 구간이에요. 수분 공급과 보호막(장벽) 케어 성분 비중을 함께 봐요." },
+  { no: 5, name: "중성 (유수분 균형)", range: "유분 60% 미만 · 수분 70% 이상", desc: "기름기와 건조함이 모두 적은 유수분 균형(기름기와 촉촉함이 알맞은 상태) 구간이에요. 기본 보습과 데일리 케어 성분 위주로 매칭해요." },
   { no: 6, name: "수분 부족 중성", range: "유분 60% 미만 · 수분 50~69%", desc: "전반적으로 안정적이지만 계절이나 실내 환경에 따라 건조해질 수 있는 구간이에요. 보습 성분 비중을 조금 높여 매칭해요." },
-  { no: 7, name: "약건성 수부지", range: "유분 35~49% · 수분 50% 미만", desc: "기름기는 적은 편이고 속 수분도 부족한 구간이에요. 수분 공급 성분과 가벼운 보습막 성분을 함께 매칭해요." },
-  { no: 8, name: "속건조 건성", range: "유분 20~34% · 수분 50% 미만", desc: "기름기가 적고 피부 안쪽 건조함이 느껴지는 구간이에요. 보습막 성분과 장벽 케어 성분이 앞순위인 제품이 매칭돼요." },
-  { no: 9, name: "건성", range: "유분 20% 미만 · 수분 25~49%", desc: "유분과 수분이 모두 낮은 건성 구간이에요. 오일·버터 같은 보습막 성분과 장벽 케어 성분 비중이 높은 제품이 매칭돼요." },
-  { no: 10, name: "극건성", range: "유분 20% 미만 · 수분 25% 미만", desc: "유분과 수분 지수가 모두 가장 낮은 구간이에요. 리치한 보습막 성분과 장벽 케어 성분 비중이 높은 제품이 매칭돼요." },
+  { no: 7, name: "약건성 수부지", range: "유분 35~49% · 수분 50% 미만", desc: "기름기는 적은 편이고 속 수분(피부 안쪽 촉촉함)도 부족한 구간이에요. 수분 공급 성분과 가벼운 보습막(수분 증발을 막는 막) 성분을 함께 매칭해요." },
+  { no: 8, name: "속건조 건성", range: "유분 20~34% · 수분 50% 미만", desc: "기름기가 적고 피부 안쪽 건조함이 느껴지는 구간이에요. 보습막(수분 증발을 막는 막) 성분과 장벽(피부 보호막) 케어 성분이 앞순위인 제품이 매칭돼요." },
+  { no: 9, name: "건성", range: "유분 20% 미만 · 수분 25~49%", desc: "유분과 수분이 모두 낮은 건성 구간이에요. 오일·버터 같은 보습막(수분 증발을 막는 막) 성분과 장벽(피부 보호막) 케어 성분 비중이 높은 제품이 매칭돼요." },
+  { no: 10, name: "극건성", range: "유분 20% 미만 · 수분 25% 미만", desc: "유분과 수분 지수가 모두 가장 낮은 구간이에요. 리치한(진하고 꾸덕한) 보습막 성분과 장벽(피부 보호막) 케어 성분 비중이 높은 제품이 매칭돼요." },
 ];
 
 /* 스펙트럼 색 (위 스카이 블루 → 가운데 민트 → 아래 웜 샌드) */
@@ -276,6 +276,99 @@ for (const [tag, list] of Object.entries(TAG_GROUPS)) {
     if (!ING_TAGS[ing].includes(tag)) ING_TAGS[ing].push(tag);
   }
 }
+
+/* ---------- 성분 쉬운 설명 (태그를 누르면 표시) · 효능을 단정하지 않는 일상 표현 ---------- */
+const ING_INFO = {
+  글리세린: "수분을 끌어당겨 피부를 촉촉하게 붙잡아 주는 가장 기본적인 보습 성분",
+  부틸렌글라이콜: "다른 성분이 잘 스며들게 돕고 촉촉함을 더해 주는 보습 성분",
+  베타인: "사탕무에서 얻은 성분으로, 자극 적게 수분을 채워 주는 보습 성분",
+  판테놀: "비타민 B5 계열. 피부 보호막(장벽)을 지키고 속건조(안쪽 건조함) 관리를 돕는 보습 성분",
+  소듐하이알루로네이트: "히알루론산 계열. 물을 많이 머금어 피부를 촉촉하게 채워 주는 수분 성분",
+  하이알루로닉애씨드: "히알루론산. 물을 많이 머금어 피부를 촉촉하게 채워 주는 수분 성분",
+  하이드롤라이즈드하이알루로닉애씨드: "잘게 쪼갠 히알루론산. 피부 표면에 가볍게 촉촉함을 더해 줘요",
+  소듐아세틸레이티드하이알루로네이트: "히알루론산 계열. 피부에 수분을 오래 붙잡아 두도록 돕는 성분",
+  소듐하이알루로네이트크로스폴리머: "그물처럼 엮은 히알루론산. 피부 위에 촉촉한 막을 남겨 줘요",
+  하이드롤라이즈드소듐하이알루로네이트: "잘게 쪼갠 히알루론산 계열. 가볍게 수분을 더해 주는 성분",
+  하이드록시프로필트라이모늄하이알루로네이트: "히알루론산 계열. 피부 표면에 촉촉함을 붙잡아 주는 성분",
+  포타슘하이알루로네이트: "히알루론산 계열. 피부에 수분을 채워 주는 성분",
+  알란토인: "거칠고 예민해진 피부를 편안하게 달래 주는 진정 성분",
+  "카프릴릭/카프릭트라이글리세라이드": "코코넛 등에서 얻은 가벼운 오일. 수분이 날아가지 않게 얇게 덮어 줘요",
+  스쿠알란: "피부 속 기름과 닮은 가벼운 오일. 끈적임 적게 촉촉함을 지켜 줘요",
+  나이아신아마이드: "비타민 B3. 번들거림(피지)과 칙칙해 보이는 피부톤 관리에 함께 쓰이는 성분",
+  세테아릴알코올: "크림을 부드럽게 만들고 보습막을 더하는 성분. 피부를 건조하게 하는 술 성분(에탄올)과는 달라요",
+  베헤닐알코올: "크림을 부드럽게 만드는 보습 성분. 피부를 건조하게 하는 술 성분(에탄올)과는 달라요",
+  자작나무수액: "자작나무에서 받은 물. 정제수 대신 넣어 산뜻하게 수분을 채워 줘요",
+  알지닌: "아미노산의 한 종류. 피부 수분을 지키는 데 도움을 주는 보습 성분",
+  아이리쉬모스추출물: "해조류에서 얻은 성분. 피부에 촉촉함을 더해 주는 보습 성분",
+  사탕수수추출물: "사탕수수에서 얻은 식물 성분. 피부를 촉촉하게 가꿔 주는 보습 성분",
+  해수: "정제한 바닷물 원료. 미네랄과 함께 수분을 더해 줘요",
+  "글리세레스-26": "글리세린 계열. 끈적임 적게 촉촉함을 더해 주는 보습 성분",
+  글루코노락톤: "순한 각질 관리 성분(PHA). 피부결을 부드럽게 정돈해 줘요",
+  하이드로제네이티드레시틴: "콩 등에서 얻은 성분. 피부 보호막(장벽)과 닮아 촉촉함을 지켜 줘요",
+  펜타에리스리틸테트라아이소스테아레이트: "피부를 부드럽게 감싸 수분이 날아가지 않게 돕는 보습 성분",
+  퀸즈랜드넛오일: "마카다미아 오일. 건조한 피부에 영양감 있는 보습막을 만들어 줘요",
+  "하이드로제네이티드폴리(C6-14올레핀)": "가볍게 발리며 수분 증발을 막아 주는 보습 성분",
+  글리세릴글루코사이드: "식물 유래 당 성분. 피부에 수분을 채워 주는 보습 성분",
+  세틸에틸헥사노에이트: "가볍게 발리는 오일 성분. 부드러운 사용감과 보습막을 더해 줘요",
+  "약모밀꽃/잎/줄기수": "어성초에서 얻은 성분. 예민하고 번들거리는 피부를 산뜻하게 달래 줘요",
+  달맞이꽃꽃추출물: "달맞이꽃에서 얻은 성분. 예민해진 피부를 편안하게 가꿔 줘요",
+  흰버드나무껍질수: "버드나무 껍질에서 얻은 성분. 피지와 묵은 각질 관리에 쓰여요",
+  소듐락테이트: "피부 속 보습 성분과 닮은 성분. 수분을 붙잡아 촉촉함을 더해 줘요",
+  글라이콜릭애씨드: "AHA 각질 관리 성분. 묵은 각질을 정리해 피부결을 매끈하게 해요 (예민하면 조금씩 사용)",
+  베타인살리실레이트: "BHA 계열 각질 관리 성분. 모공 속 피지와 각질 관리에 쓰여요",
+  자일리틸글루코사이드: "식물 유래 당 성분. 피부 수분을 지키는 데 도움을 줘요",
+  안하이드로자일리톨: "자일리톨 계열 당 성분. 피부에 수분을 채워 주는 보습 성분",
+  스페인감초뿌리추출물: "감초 뿌리에서 얻은 성분. 예민해진 피부를 편안하게 달래 줘요",
+  다이포타슘글리시리제이트: "감초에서 얻은 성분. 붉고 예민해진 피부를 편안하게 달래 줘요",
+  토코페릴아세테이트: "비타민 E 계열. 햇빛·생활환경으로 지친 피부를 지켜 주는 항산화 성분",
+  아데노신: "피부 탄력 관리에 쓰이는 성분",
+  트라넥사믹애씨드: "칙칙해 보이는 피부톤과 잡티 관리에 쓰이는 성분",
+  비타민나무열매추출물: "비타민이 풍부한 열매에서 얻은 성분. 생기 없어 보이는 피부를 가꿔 줘요",
+  아세틸글루코사민: "피부 보습과 맑은 피부결 관리에 쓰이는 성분",
+  징크피씨에이: "아연 성분(징크PCA). 번들거림(피지) 관리에 쓰이는 성분",
+  트레할로오스: "식물 유래 당 성분. 건조한 환경에서도 수분을 지켜 줘요",
+  풀루란: "발효로 얻은 성분. 피부 위에 얇은 막을 만들어 촉촉함을 더해 줘요",
+  다시마추출물: "다시마에서 얻은 성분. 미네랄과 함께 촉촉함을 더해 줘요",
+  버지니아풍년화추출물: "위치하젤. 번들거림을 줄이고 피부를 산뜻하게 정돈해 줘요",
+  팔미틱애씨드: "피부 보호막(장벽)을 이루는 지방산. 보호막을 채우는 데 도움을 줘요",
+  스테아릭애씨드: "피부 보호막(장벽)을 이루는 지방산. 촉촉함을 지키는 데 도움을 줘요",
+  하이드록시프로필비스팔미타마이드엠이에이: "세라마이드처럼 피부 보호막(장벽)을 채우도록 돕는 성분",
+  쇠비름추출물: "쇠비름에서 얻은 성분. 예민해진 피부를 편안하게 가꿔 줘요",
+  연꽃잎추출물: "연꽃잎에서 얻은 성분. 피부를 편안하게 가꿔 줘요",
+  다이카프릴릴카보네이트: "가볍게 퍼지는 오일 성분. 끈적임 없이 보습막을 더해 줘요",
+  호호바에스터: "호호바에서 얻은 성분. 가볍게 발리며 보습막을 더해 줘요",
+  시어버터: "시어나무 열매에서 얻은 버터. 건조한 피부에 진한 보습막을 만들어 줘요",
+  하이드로제네이티드쌀겨오일: "쌀겨에서 얻은 오일. 피부를 부드럽게 감싸 수분을 지켜 줘요",
+  프룩토올리고사카라이드: "식물 유래 당 성분. 세안 후 피부에 촉촉함을 더해 줘요",
+  폴리메틸실세스퀴옥세인: "고운 파우더 성분. 번들거림을 줄이고 보송한 마무리를 도와요",
+  디에칠아미노하이드록시벤조일헥실벤조에이트: "자외선(UVA)을 걸러 주는 자외선 차단 성분",
+  에칠헥실트리아존: "자외선(UVB)을 걸러 주는 자외선 차단 성분",
+  "메칠렌비스-벤조트리아졸릴테트라메칠부틸페놀": "자외선(UVA·UVB)을 넓게 걸러 주는 자외선 차단 성분",
+  디에칠헥실부타미도트리아존: "자외선(UVB)을 걸러 주는 자외선 차단 성분",
+  징크옥사이드: "자외선을 반사해 막아 주는 자외선 차단 성분",
+  /* 결과 화면 키워드 */
+  녹차: "녹차에서 얻은 성분. 번들거리는 피부를 산뜻하게, 생활환경에 지친 피부를 지켜 줘요",
+  히알루론산: "물을 많이 머금는 수분 성분. 피부를 촉촉하게 채워 줘요",
+  토코페롤: "비타민 E. 햇빛·생활환경으로 지친 피부를 지켜 주는 항산화 성분",
+  병풀: "시카(병풀) 성분. 예민해진 피부를 편안하게 달래 줘요",
+  병풀추출물: "시카(병풀) 성분. 예민해진 피부를 편안하게 달래 줘요",
+  징크PCA: "아연 성분. 번들거림(피지) 관리에 쓰이는 성분",
+  세라마이드: "피부 보호막(장벽)의 주성분. 수분이 빠져나가지 않게 지켜 줘요",
+};
+
+/* 설명이 없는 성분은 기능 태그로 쉬운 문장을 만듦 */
+const TAG_EASY = {
+  MOIST: "피부에 수분을 채워 주는 보습 성분",
+  SEBUM: "번들거림(피지) 관리에 쓰이는 성분",
+  RICH: "수분이 날아가지 않게 덮어 주는 보습막 성분",
+  BARRIER: "피부 보호막(장벽)을 지키는 데 도움을 주는 성분",
+  GENTLE: "예민해진 피부를 편안하게 달래 주는 성분",
+  DAILY: "햇빛·생활환경으로부터 피부를 지켜 주는 성분",
+};
+const ingInfo = (name) => ING_INFO[name] || TAG_EASY[ING_TAGS[name]?.[0]] || "피부 컨디션 관리에 쓰이는 성분";
+
+/* 결과 화면 케어 포인트에 쉬운 표현 병기 */
+const easyFocus = (text) => text.replace("피지·유분 밸런스", "피지·유분 밸런스(기름기 조절)");
 
 /* ---------- 4. 제품 DB + 카테고리 보조 정보 ---------- */
 const CATEGORY_LABEL = {
@@ -472,6 +565,27 @@ const ROUTINES = {
   },
 };
 
+/* 루틴 카드에 보여줄 쉬운 단계 이름(어려운 말은 괄호로 풀이)과 한 줄 역할 */
+const STEP_GUIDE = {
+  "o-am-1": { easy: "피지(얼굴 기름)·수분 토너", role: "세안 후 피부결을 정돈하고 번들거림을 덜어 줘요" },
+  "o-am-2": { easy: "산뜻 수분 세럼", role: "끈적임 없이 피부 속까지 수분을 채워 줘요" },
+  "o-am-3": { easy: "가벼운 수분크림 / 선케어(자외선 차단)", role: "촉촉함을 가볍게 덮고, 외출 전에는 햇빛을 막아 줘요" },
+  "o-pm-1": { easy: "약산성(피부와 비슷한 산도) 클렌저", role: "자극을 덜 주면서 하루 동안 쌓인 기름과 노폐물을 씻어내요" },
+  "o-pm-2": { easy: "진정(예민함 달래기) 토너", role: "세안 후 예민해진 피부를 달래고 결을 정돈해요" },
+  "o-pm-3": { easy: "집중 진정(예민함 달래기) 앰플", role: "붉어지거나 예민한 부분을 집중해서 챙겨 줘요" },
+  "o-pm-4": { easy: "산뜻 로션", role: "가볍게 수분과 유분을 채워 줘요" },
+  "o-pm-5": { easy: "수분 보습크림", role: "자는 동안 수분이 날아가지 않게 마무리해 줘요" },
+  "d-am-1": { easy: "보습 토너", role: "세안 직후 건조해진 피부에 수분을 먼저 채워 줘요" },
+  "d-am-2": { easy: "수분·장벽(피부 보호막) 앰플", role: "수분을 채우고 피부 보호막을 튼튼하게 가꿔 줘요" },
+  "d-am-3": { easy: "로션", role: "수분과 유분을 고르게 더해 피부를 부드럽게 해요" },
+  "d-am-4": { easy: "보습 크림", role: "촉촉함이 오래가도록 보습막(수분 증발을 막는 막)으로 덮어 줘요" },
+  "d-pm-1": { easy: "저자극(순한) 클렌저", role: "당김 없이 순하게 하루의 노폐물을 씻어내요" },
+  "d-pm-2": { easy: "고보습(진한 보습) 토너", role: "세안 후 건조함을 바로 잡아 주는 첫 보습 단계예요" },
+  "d-pm-3": { easy: "고농축(성분이 진한) 앰플", role: "피부 보호막과 예민함을 집중해서 챙겨요" },
+  "d-pm-4": { easy: "보습 로션", role: "크림 전에 수분과 유분을 넉넉히 채워 줘요" },
+  "d-pm-5": { easy: "장벽(피부 보호막) 집중 크림", role: "자는 동안 피부 보호막을 채우고 촉촉함을 지켜 줘요" },
+};
+
 const POOL_SIZE = 7;
 const PICK_COUNT = 3;
 
@@ -493,7 +607,7 @@ function buildRoutine(axes, stageNo) {
         .map((p) => scoreProduct(p, axes, step.tilt))
         .sort((a, b) => b.score - a.score || b.matchedCount - a.matchedCount || a.id - b.id)
         .slice(0, POOL_SIZE);
-      return { ...step, no: i + 1, pool };
+      return { ...step, ...STEP_GUIDE[step.id], no: i + 1, pool };
     });
   return { group: routineGroupOf(stageNo), am: make(group.am), pm: make(group.pm) };
 }
@@ -1198,7 +1312,6 @@ function Result({ type, axes, name, setName, topScore, onRecommend, onShare, onS
   return (
     <div className="screen">
       <ScreenHeader onRestart={onRestart} />
-      <Disclaimer />
       <div className="reveal-wrap">
         <Burst />
         <div className="card result-card reveal">
@@ -1228,16 +1341,10 @@ function Result({ type, axes, name, setName, topScore, onRecommend, onShare, onS
           <VBars axes={axes} />
           <div className="focus">
             <span className="focus-label">케어 포인트</span>
-            <span className="focus-text">{type.focus.join(" · ")}</span>
+            <span className="focus-text">{type.focus.map(easyFocus).join(" · ")}</span>
           </div>
           <p className="desc">{type.desc}</p>
-          <div className="chips center">
-            {type.keywords.map((k) => (
-              <span className="chip" key={k}>
-                #{k}
-              </span>
-            ))}
-          </div>
+          <IngTags items={type.keywords.map((k) => ({ name: k }))} center />
           <div className="result-share">
             <button className="btn secondary" onClick={onShare}>
               결과 공유하기
@@ -1248,6 +1355,7 @@ function Result({ type, axes, name, setName, topScore, onRecommend, onShare, onS
           </div>
         </div>
       </div>
+      <Disclaimer />
       <SiteFooter notify={notify} />
       <div className="cta-bar">
         <button className="btn toss" onClick={onRecommend}>
@@ -1853,6 +1961,35 @@ function ProductThumb({ p }) {
   );
 }
 
+/* 성분 태그: 누르면 바로 아래에 쉬운 설명, 다시 누르면 닫힘, 다른 태그를 누르면 전환 */
+function IngTags({ items, center = false }) {
+  const [open, setOpen] = useState(null);
+  const current = items.find((it) => it.name === open);
+  return (
+    <div className="ing-tags">
+      <div className={`chips${center ? " center" : ""}`}>
+        {items.map((it) => (
+          <button
+            type="button"
+            key={it.name}
+            className={`chip ing-chip${open === it.name ? " on" : ""}`}
+            aria-expanded={open === it.name}
+            onClick={() => setOpen(open === it.name ? null : it.name)}
+          >
+            #{it.name}
+          </button>
+        ))}
+      </div>
+      {current && (
+        <p className="ing-info" key={current.name} role="note">
+          <b>{current.name}</b> · {ingInfo(current.name)}
+          {current.note && <small>이 제품에서는: {current.note}</small>}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function RoutineProduct({ p, rank }) {
   const band = bandOf(p.score);
   const [open, setOpen] = useState(false);
@@ -1864,62 +2001,72 @@ function RoutineProduct({ p, rank }) {
           <span className="brand">
             <span className="rank">{rank}위</span>
             {p.brand}
+            <span className="mini-score">일치도 {p.score}%</span>
           </span>
           <span className="p-name">{p.name}</span>
+        </div>
+      </div>
+      <button className="more-btn" onClick={() => setOpen(!open)} aria-expanded={open}>
+        {open ? "자세히 보기 접기" : "성분 및 원리 자세히 보기"}
+        <span className={`chev${open ? " up" : ""}`} aria-hidden="true">
+          ▾
+        </span>
+      </button>
+      {open && (
+        <div className="rp-detail">
           <span className="meta">
             {CATEGORY_LABEL[p.kind]} · {p.volume} · {TEXTURE_LABEL[p.texture] || "기본 제형"}
           </span>
-        </div>
-      </div>
-      <div className="score-row">
-        <span className="score">일치도 {p.score}%</span>
-        <span className={`badge ${band.cls}`}>{band.label}</span>
-        {p.bonus > 0 && <span className="badge soft">무향 선호 +5</span>}
-      </div>
-      <div className="score-track">
-        <div className="score-fill" style={{ width: `${p.score}%` }} />
-      </div>
-      {p.reasons.length > 0 && (
-        <>
-          <p className="why">매칭 근거 성분</p>
-          <div className="chips">
-            {p.reasons.slice(0, 3).map((r) => (
-              <span className="chip reason" key={r.ing}>
-                {r.ing} · {TAGS[r.tag]}
-              </span>
-            ))}
+          <div className="score-row">
+            <span className="score">일치도 {p.score}%</span>
+            <span className={`badge ${band.cls}`}>{band.label}</span>
+            {p.bonus > 0 && <span className="badge soft">무향 선호 +5</span>}
           </div>
-        </>
-      )}
-      <button className="btn text small" onClick={() => setOpen(!open)} aria-expanded={open}>
-        {open ? "전성분 접기" : "전성분 보기 (앞부분)"}
-      </button>
-      {open && (
-        <div className="full-ing">
-          <p>{p.ingredients.join(", ")}</p>
+          <div className="score-track">
+            <div className="score-fill" style={{ width: `${p.score}%` }} />
+          </div>
+          {p.reasons.length > 0 && (
+            <>
+              <p className="why">
+                매칭 근거 성분 <span>· 누르면 쉬운 설명이 나와요</span>
+              </p>
+              <IngTags items={p.reasons.slice(0, 3).map((r) => ({ name: r.ing, note: TAGS[r.tag] }))} />
+            </>
+          )}
+          <p className="why">전성분 (표기 순서 앞부분)</p>
+          <div className="full-ing">
+            <p>{p.ingredients.join(", ")}</p>
+          </div>
         </div>
       )}
     </li>
   );
 }
 
-function RoutineStep({ step, picks, onShuffle }) {
+function RoutineStep({ step, picks, time, onShuffle }) {
   const key = picks.map((p) => p.id).join("-");
   /* 후보가 3개 이하인 단계는 바꿀 조합이 없으므로 버튼을 숨김 */
   const canShuffle = step.pool.length > PICK_COUNT;
   return (
     <section className="card step-card">
       <div className="step-top">
-        <span className="step-no">STEP {step.no}</span>
+        <span className="step-tags">
+          <span className="step-no">STEP {step.no}</span>
+          <span className="step-time">
+            {time === "am" ? <SunIcon /> : <MoonIcon />}
+            {time === "am" ? "아침" : "저녁"}
+          </span>
+        </span>
         {canShuffle && (
           <button className="shuffle" onClick={onShuffle} aria-label={`${step.label} 다른 제품 조합 보기`}>
-            <span aria-hidden="true">↻</span> 다른 제품 조합 보기
+            <span aria-hidden="true">↻</span> 다른 조합
           </button>
         )}
       </div>
-      <h3 className="step-label">{step.label}</h3>
+      <h3 className="step-label">{step.easy || step.label}</h3>
+      {step.role && <p className="step-role">{step.role}</p>}
       <p className="step-sub">
-        {step.kinds.map((k) => CATEGORY_LABEL[k]).join(" · ")} {canShuffle ? `일치도 상위 ${step.pool.length}개 중 ${picks.length}개` : `추천 제품 ${picks.length}개`}
+        아래 {picks.length}개 중 하나만 골라 쓰면 돼요 · {canShuffle ? `일치도 상위 ${step.pool.length}개 중 ${picks.length}개` : `${step.kinds.map((k) => CATEGORY_LABEL[k]).join(" · ")} 추천`}
       </p>
       <ol className="rp-list swap" key={key}>
         {picks.map((p, i) => (
@@ -1974,7 +2121,6 @@ function Recommend({ type, routine, picks, tab, setTab, onShuffle, onBack, onSto
   return (
     <div className="screen">
       <ScreenHeader onRestart={onRestart} />
-      <Disclaimer />
       <div className="rec-head">
         <button className="back" onClick={onBack} aria-label="결과로 돌아가기">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -2004,13 +2150,13 @@ function Recommend({ type, routine, picks, tab, setTab, onShuffle, onBack, onSto
       </section>
       <div className="steps" key={`steps-${tab}`}>
         {steps.map((s) => (
-          <RoutineStep key={s.id} step={s} picks={picks[s.id] || []} onShuffle={() => onShuffle(s)} />
+          <RoutineStep key={s.id} step={s} picks={picks[s.id] || []} time={tab} onShuffle={() => onShuffle(s)} />
         ))}
       </div>
       <ShareCard onStory={onStory} onCopyLink={onCopyLink} />
       {SHOW_AD_BANNER && <SponsorBanner />}
-      <SiteFooter notify={notify} />
       <Disclaimer />
+      <SiteFooter notify={notify} />
     </div>
   );
 }
@@ -2366,9 +2512,7 @@ h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .foot-row a:hover{text-decoration:underline}
 .foot-row a:focus-visible{outline:2px solid #3182F6;outline-offset:2px;border-radius:4px}
 .site-foot .foot-notice{margin-top:4px}
-.disclaimer{position:sticky;z-index:2;margin:0;font-size:12px;line-height:1.5;color:#8B95A1;background:rgba(255,255,255,.96);border:1px solid rgba(15,23,42,.04);border-radius:16px;padding:8px 16px;text-align:center;box-shadow:0 2px 10px rgba(15,23,42,.03);word-break:keep-all}
-.screen > .top-bar + .disclaimer{top:8px}
-.screen > .disclaimer:last-child{bottom:8px}
+.disclaimer{margin:0;padding:0 12px;font-size:11.5px;line-height:1.5;color:#8B95A1;text-align:center;word-break:keep-all}
 .result-card{text-align:center;padding:32px 24px 24px;overflow:hidden}
 .type-name{font-size:clamp(26px,7vw,30px);font-weight:700;margin:0;letter-spacing:-.025em;line-height:1.35;color:#191F28;word-break:keep-all}
 .type-en{margin:8px 0 0;color:#8B95A1;font-size:13px;font-weight:500;line-height:1.5}
@@ -2426,7 +2570,7 @@ h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .thumb img.on{opacity:1}
 .p-title{display:flex;flex-direction:column;gap:2px}
 .brand{font-size:13px;color:#8B95A1;font-weight:600;line-height:1.4}
-.p-name{font-size:17px;font-weight:700;line-height:1.35;letter-spacing:-.025em;color:#191F28;word-break:keep-all}
+.p-name{font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-.025em;color:#191F28;word-break:keep-all}
 .meta{font-size:13px;color:#8B95A1;line-height:1.4;font-variant-numeric:tabular-nums}
 .score-row{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
 .score{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#38BDF8;color:#fff;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -2438,6 +2582,27 @@ h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .score-track{height:6px;background:rgba(226,232,240,.7);border-radius:999px;overflow:hidden;margin:16px 0}
 .score-fill{height:100%;background:#38BDF8;border-radius:999px;transform-origin:left;animation:barIn .6s cubic-bezier(.22,1,.36,1) .15s both}
 .why{font-size:13px;font-weight:600;color:#8B95A1;margin:0 0 8px}
+.chip.ing-chip{height:auto;min-height:32px;padding:6px 12px;border:1px solid transparent;font:inherit;font-size:12.5px;font-weight:600;line-height:1.4;white-space:normal;text-align:left;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease;-webkit-tap-highlight-color:transparent}
+.chip.ing-chip:hover{background:#E9EDF1}
+.chip.ing-chip.on{background:#F0F9FF;border-color:#38BDF8;color:#0284C7}
+.chip.ing-chip:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+.ing-info{margin:8px 0 0;padding:10px 12px;border:1px solid #E5E8EB;border-radius:12px;background:#fff;font-size:13.5px;line-height:1.55;color:#333D4B;text-align:left;word-break:keep-all;animation:fade .2s ease}
+.ing-info b{color:#191F28;font-weight:700}
+.ing-info small{display:block;margin-top:4px;font-size:12px;color:#8B95A1}
+.result-card .ing-tags{margin-top:4px}
+.mini-score{margin-left:6px;color:#0284C7;font-weight:700;font-variant-numeric:tabular-nums}
+.more-btn{display:inline-flex;align-items:center;gap:4px;min-height:36px;margin:12px 0 4px;padding:0 14px;border:1px solid #E5E8EB;border-radius:999px;background:#fff;color:#4E5968;font:inherit;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.more-btn:hover{background:#F8FAFC}
+.more-btn:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+.more-btn .chev{display:inline-block;font-size:11px;transition:transform .2s ease}
+.more-btn .chev.up{transform:rotate(180deg)}
+.rp-detail{padding:8px 0 4px;animation:fade .25s ease}
+.rp-detail .why{margin-top:4px}
+.why span{font-weight:500;color:#B0B8C1}
+.step-tags{display:inline-flex;align-items:center;gap:6px}
+.step-time{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border:1px solid #E5E8EB;border-radius:999px;font-size:12px;font-weight:700;color:#4E5968}
+.step-time svg{width:13px;height:13px;color:#38BDF8}
+.step-role{margin:4px 0 6px;font-size:15px;line-height:1.5;font-weight:500;color:#333D4B;word-break:keep-all}
 .chip.reason{height:auto;min-height:28px;padding:6px 12px;line-height:1.4;white-space:normal;background:#F8FAFC;color:#333D4B;border-radius:12px;text-align:left}
 .full-ing{font-size:13px;line-height:1.6;color:#333D4B;background:#F8FAFC;border-radius:16px;padding:12px 16px;margin:0 0 8px}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#E9EDF1;border-radius:14px;padding:4px;height:48px}
