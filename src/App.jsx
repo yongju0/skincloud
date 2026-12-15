@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PRODUCTS_DB } from "./products";
 
 /* 광고 슬롯 스위치: false면 [AD] 박스와 그 여백이 화면에 전혀 나타나지 않아요 */
@@ -152,6 +152,20 @@ const STAGES = [
   { no: 9, name: "건성", range: "유분 20% 미만 · 수분 25~49%", desc: "유분과 수분이 모두 낮은 건성 구간이에요. 오일·버터 같은 보습막(수분 증발을 막는 막) 성분과 장벽(피부 보호막) 케어 성분 비중이 높은 제품이 매칭돼요." },
   { no: 10, name: "극건성", range: "유분 20% 미만 · 수분 25% 미만", desc: "유분과 수분 지수가 모두 가장 낮은 구간이에요. 리치한(진하고 꾸덕한) 보습막 성분과 장벽(피부 보호막) 케어 성분 비중이 높은 제품이 매칭돼요." },
 ];
+
+/* 단계별 주의 포인트(1줄)와 루틴이 필요한 이유(1줄 요약) */
+const STAGE_GUIDE = {
+  1: { caution: "세안을 너무 자주 하거나 세게 문지르면 오히려 피지가 더 올라올 수 있어요.", need: "피지는 가볍게 덜어내고 수분만 산뜻하게 채우는" },
+  2: { caution: "무거운 크림을 겹겹이 바르면 번들거림이 심해지기 쉬워요.", need: "기름기는 가볍게 조절하고 수분은 충분히 지키는" },
+  3: { caution: "기름기만 닦아내면 속건조(피부 안쪽 건조함)가 더 심해질 수 있어요.", need: "유분은 줄이고 속수분(피부 안쪽 촉촉함)만 채우는" },
+  4: { caution: "산뜻한 제품만 찾다 보면 수분이 모자라 당김이 생기기 쉬워요.", need: "가볍게 수분을 채우고 피부 보호막(장벽)을 챙기는" },
+  5: { caution: "계절이 바뀔 때는 보습 단계를 조금씩 조절해야 지금의 균형이 유지돼요.", need: "지금의 유수분 균형(기름기와 촉촉함의 균형)을 그대로 지키는" },
+  6: { caution: "건조한 계절에는 금방 당길 수 있으니 수분 보충을 꼭 챙겨 주세요.", need: "부족해지기 쉬운 수분을 한 겹 더 채우는" },
+  7: { caution: "세안 후 보습이 늦어지면 금세 당기고 각질이 일어나기 쉬워요.", need: "수분을 채우고 가벼운 보습막(수분 증발을 막는 막)으로 지켜 주는" },
+  8: { caution: "뜨거운 물 세안이나 잦은 각질 제거는 건조함을 키울 수 있어요.", need: "속까지 수분을 채우고 보습막으로 단단히 잠그는" },
+  9: { caution: "가벼운 제품만 쓰면 보습막이 부족해 피부가 쉽게 거칠어져요.", need: "오일·크림으로 보습막을 채우고 피부 보호막(장벽)을 지키는" },
+  10: { caution: "세정력이 강한 클렌저는 피하고, 보습막을 충분히 덮어 주세요.", need: "진한 보습막과 피부 보호막(장벽) 케어를 가장 먼저 챙기는" },
+};
 
 /* 스펙트럼 색 (위 스카이 블루 → 가운데 민트 → 아래 웜 샌드) */
 const LEVEL_COLORS = [null, "#0EA5E9", "#06B0E0", "#0CBAD0", "#14C2B8", "#1FC79E", "#5CC68A", "#9AC273", "#C9B862", "#E0A955", "#E8994A"];
@@ -694,7 +708,7 @@ function loadSession() {
   if (Object.hasOwn(LEGACY_E2, answers.E2)) answers.E2 = LEGACY_E2[answers.E2];
   const valid = QUESTIONS.every((q) => Number.isInteger(answers[q.id]) && Math.abs(answers[q.id]) <= 3);
   if (!valid) return null;
-  return { answers, name: typeof s.name === "string" ? s.name : "", screen: s.screen === "recommend" ? "recommend" : "result" };
+  return { answers, name: typeof s.name === "string" ? s.name : "", screen: "result", toRoutine: s.screen === "recommend" };
 }
 
 /* 친구 링크로 들어와 테스트를 마친 뒤 새로고침해도 내 결과가 열리도록 주소에서 공유 파라미터 제거 */
@@ -1308,7 +1322,56 @@ function ScreenHeader({ onRestart }) {
   );
 }
 
-function Result({ type, axes, name, setName, topScore, onRecommend, onShare, onStory, onRestart, notify }) {
+/* 결과 요약 → 주의 포인트 1줄 → 맞춤 루틴을 한 번에 스크롤로 읽는 결과 페이지 */
+function ResultPage({ type, axes, name, setName, topScore, routine, picks, tab, setTab, onShuffle, onShare, onStory, onCopyLink, onRestart, notify, toRoutine }) {
+  const routineRef = useRef(null);
+  const ctaRef = useRef(null);
+  const [showBar, setShowBar] = useState(false);
+  const steps = routine[tab];
+  const guide = STAGE_GUIDE[type.stage.no];
+  const groupText = routine.group === "oily" ? "Level 1~4 지성·수부지 루틴" : "Level 5~10 중성·건성 루틴";
+
+  const scrollToRoutine = useCallback((smooth = true) => {
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    routineRef.current?.scrollIntoView({ behavior: smooth && !reduce ? "smooth" : "auto", block: "start" });
+  }, []);
+
+  /* 하단 고정 버튼: 카드 안 메인 버튼이 안 보이고 루틴 섹션에 닿기 전까지만 표시 */
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const cta = ctaRef.current?.getBoundingClientRect();
+      const sec = routineRef.current?.getBoundingClientRect();
+      if (!cta || !sec) return;
+      const ctaVisible = cta.top < vh && cta.bottom > 0;
+      const reached = sec.top < vh - 80;
+      setShowBar(!ctaVisible && !reached);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  /* 이전 버전에서 추천 화면을 보다가 나갔다면 루틴 위치에서 다시 시작 */
+  useEffect(() => {
+    if (!toRoutine) return undefined;
+    /* 화면 전환 시 맨 위로 올리는 동작이 끝난 다음 프레임에 이동 */
+    const id = window.requestAnimationFrame(() => scrollToRoutine(false));
+    return () => window.cancelAnimationFrame(id);
+  }, [toRoutine, scrollToRoutine]);
+
+  const ctaLabel = `내 피부 밸런스 맞추는 ${steps.length}단계 루틴 바로 보기`;
+
   return (
     <div className="screen">
       <ScreenHeader onRestart={onRestart} />
@@ -1330,12 +1393,11 @@ function Result({ type, axes, name, setName, topScore, onRecommend, onShare, onS
             <h2 className="type-name">{type.stage.name}</h2>
           </div>
           <p className="type-en">{type.stage.range}</p>
-          {/* 스펙트럼이 길어 그 아래에 두면 하단 바에 가려지므로, 스크롤 없이 보이는 위쪽에 배치 */}
-          <button className="teaser" onClick={onRecommend}>
+          <button className="teaser" onClick={() => scrollToRoutine()}>
             <span>
               <b>전성분 일치도 {topScore}%</b> · {PRODUCTS.length}개 중 맞춤 루틴 준비됐어요
             </span>
-            <svg width="7" height="12" viewBox="0 0 7 12" aria-hidden="true"><path d="m1 1 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <svg width="12" height="7" viewBox="0 0 12 7" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           <VSpectrum stageNo={type.stage.no} axes={axes} />
           <VBars axes={axes} />
@@ -1353,15 +1415,69 @@ function Result({ type, axes, name, setName, topScore, onRecommend, onShare, onS
               스토리 카드 만들기
             </button>
           </div>
+          <button className="btn routine-cta" ref={ctaRef} onClick={() => scrollToRoutine()}>
+            {ctaLabel}
+            <span className="cta-arrow" aria-hidden="true">
+              ↓
+            </span>
+          </button>
         </div>
       </div>
+
+      <p className="caution">
+        <span className="caution-label">주의 포인트</span>
+        {guide.caution}
+      </p>
+
+      <section className="routine-section" ref={routineRef} id="routine" aria-labelledby="routine-title">
+        <div className="routine-head">
+          <p className="tiny">{type.typeName} 맞춤</p>
+          <h2 id="routine-title">
+            내 피부 맞춤 {steps.length}단계 스킨케어 루틴
+          </h2>
+        </div>
+        <p className="rx-summary">
+          {name ? `${name}님의` : "당신의"} <b>{type.stage.name}</b> 피부는 <b>{guide.need}</b> 루틴이 필요합니다.
+        </p>
+        <RoutineTabs tab={tab} setTab={setTab} />
+        <section className="card flow-card" key={`flow-${tab}`}>
+          <p className="flow-title">
+            {groupText} · {tab === "am" ? "아침" : "저녁"} {steps.length}단계
+          </p>
+          <ol className="flow">
+            {steps.map((s) => (
+              <li key={s.id}>
+                <span className="flow-no">{s.no}</span>
+                <span className="flow-label">{s.label}</span>
+              </li>
+            ))}
+          </ol>
+          {routine.group === "dry" && tab === "am" && <p className="flow-tip">외출 전에는 마지막 단계 뒤에 선케어를 함께 챙겨 주세요.</p>}
+        </section>
+        <div className="steps" key={`steps-${tab}`}>
+          {steps.map((s) => (
+            <RoutineStep key={s.id} step={s} picks={picks[s.id] || []} time={tab} onShuffle={() => onShuffle(s)} />
+          ))}
+        </div>
+        <p className="tiny sample-note">
+          실제 판매 제품의 전성분 앞부분(표기 순서 8~12개)을 기준으로 계산한 일치도예요. 구매 전 제품 패키지의 전성분을 꼭 확인해 주세요.
+        </p>
+      </section>
+
+      <ShareCard onStory={onStory} onCopyLink={onCopyLink} />
+      {SHOW_AD_BANNER && <SponsorBanner />}
       <Disclaimer />
       <SiteFooter notify={notify} />
-      <div className="cta-bar">
-        <button className="btn toss" onClick={onRecommend}>
-          내 전성분 일치도 TOP 3 화장품 보기 →
-        </button>
-      </div>
+      {showBar && (
+        <div className="cta-bar">
+          <button className="btn routine-cta" onClick={() => scrollToRoutine()}>
+            {ctaLabel}
+            <span className="cta-arrow" aria-hidden="true">
+              ↓
+            </span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -2115,52 +2231,6 @@ function RoutineTabs({ tab, setTab }) {
   );
 }
 
-function Recommend({ type, routine, picks, tab, setTab, onShuffle, onBack, onStory, onCopyLink, onRestart, notify }) {
-  const steps = routine[tab];
-  const groupText = routine.group === "oily" ? "Level 1~4 지성·수부지 루틴" : "Level 5~10 중성·건성 루틴";
-  return (
-    <div className="screen">
-      <ScreenHeader onRestart={onRestart} />
-      <div className="rec-head">
-        <button className="back" onClick={onBack} aria-label="결과로 돌아가기">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-        <div>
-          <p className="tiny">{type.typeName} 맞춤</p>
-          <h2>나만의 스킨케어 루틴</h2>
-        </div>
-      </div>
-      <p className="tiny sample-note">
-        실제 판매 제품의 전성분 앞부분(표기 순서 8~12개)을 기준으로 계산한 일치도예요. 구매 전 제품 패키지의 전성분을 꼭 확인해 주세요.
-      </p>
-      <RoutineTabs tab={tab} setTab={setTab} />
-      <section className="card flow-card" key={`flow-${tab}`}>
-        <p className="flow-title">
-          {groupText} · {tab === "am" ? "아침" : "저녁"} {steps.length}단계
-        </p>
-        <ol className="flow">
-          {steps.map((s) => (
-            <li key={s.id}>
-              <span className="flow-no">{s.no}</span>
-              <span className="flow-label">{s.label}</span>
-            </li>
-          ))}
-        </ol>
-        {routine.group === "dry" && tab === "am" && <p className="flow-tip">외출 전에는 마지막 단계 뒤에 선케어를 함께 챙겨 주세요.</p>}
-      </section>
-      <div className="steps" key={`steps-${tab}`}>
-        {steps.map((s) => (
-          <RoutineStep key={s.id} step={s} picks={picks[s.id] || []} time={tab} onShuffle={() => onShuffle(s)} />
-        ))}
-      </div>
-      <ShareCard onStory={onStory} onCopyLink={onCopyLink} />
-      {SHOW_AD_BANNER && <SponsorBanner />}
-      <Disclaimer />
-      <SiteFooter notify={notify} />
-    </div>
-  );
-}
-
 function ShareModal({ type, axes, name, onClose, onCopyLink, notify }) {
   const [img, setImg] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -2279,6 +2349,8 @@ export default function App() {
   const [variants, setVariants] = useState(() => drawVariants());
   const [name, setNameState] = useState(() => (saved ? saved.name : store.get(NAME_KEY, "")));
   const [sharing, setSharing] = useState(false);
+  /* 이전 버전에서 추천 화면을 보던 기록이면 루틴 위치로 복원 (첫 진입 1회) */
+  const [toRoutine] = useState(() => Boolean(saved?.toRoutine));
   const [toast, setToast] = useState("");
 
   const setName = (n) => {
@@ -2309,8 +2381,8 @@ export default function App() {
 
   /* 설문을 마친 순간부터 답변·닉네임·보던 화면을 자동 저장 */
   useEffect(() => {
-    if (screen !== "loading" && screen !== "result" && screen !== "recommend") return;
-    store.set(SESSION_KEY, { answers, name, screen: screen === "recommend" ? "recommend" : "result" });
+    if (screen !== "loading" && screen !== "result") return;
+    store.set(SESSION_KEY, { answers, name, screen: "result" });
     clearReferralParams();
   }, [screen, answers, name]);
 
@@ -2340,7 +2412,7 @@ export default function App() {
     setScreen("intro");
   };
 
-  /* 추천 화면을 열었을 때 실제로 보이는 루틴의 1순위 일치도 */
+  /* 지금 보이는 루틴(아침/저녁)의 1순위 일치도 */
   const topScore = Math.max(...routine[routineTab].map((step) => step.pool[0]?.score ?? 0));
 
   const showResult = useCallback(() => setScreen("result"), []);
@@ -2368,32 +2440,23 @@ export default function App() {
         )}
         {screen === "loading" && <Loading name={name} onDone={showResult} />}
         {screen === "result" && (
-          <Result
+          <ResultPage
             type={type}
             axes={axes}
             name={name}
             setName={setName}
             topScore={topScore}
-            onRecommend={() => setScreen("recommend")}
-            onShare={handleNativeLinkShare}
-            onStory={() => setSharing(true)}
-            onRestart={restart}
-            notify={notify}
-          />
-        )}
-        {screen === "recommend" && (
-          <Recommend
-            type={type}
             routine={routine}
             picks={picks}
             tab={routineTab}
             setTab={setRoutineTab}
             onShuffle={shuffleStep}
-            onBack={() => setScreen("result")}
+            onShare={handleNativeLinkShare}
             onStory={() => setSharing(true)}
             onCopyLink={handleNativeLinkShare}
             onRestart={restart}
             notify={notify}
+            toRoutine={toRoutine}
           />
         )}
         {sharing && (
@@ -2685,8 +2748,20 @@ h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.
 .teaser b{font-weight:700;color:#1B64DA}
 .teaser svg{flex:none;color:#3182F6}
 .teaser:hover{background:#E8F3FF}
-.btn.toss{background:#3182F6;color:#fff;font-weight:700}
-.btn.toss:hover,.btn.toss:active{background:#1B64DA}
+.btn.routine-cta{gap:8px;margin-top:12px;background:#38BDF8;color:#fff;font-size:15.5px;font-weight:700;letter-spacing:-.02em;box-shadow:none;transition:transform .15s ease,background-color .2s ease}
+.btn.routine-cta:hover{background:#0EA5E9}
+.btn.routine-cta:active{transform:scale(.98)}
+.btn.routine-cta:focus-visible{outline:2px solid #0284C7;outline-offset:3px}
+.cta-bar .btn.routine-cta{margin-top:0}
+.cta-arrow{display:inline-block;font-weight:800;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.cta-arrow{animation:none}}
+.caution{display:flex;align-items:flex-start;gap:8px;margin:0;padding:12px 16px;border:1px solid #E5E8EB;border-radius:16px;background:#fff;font-size:14px;line-height:1.5;color:#333D4B;word-break:keep-all}
+.caution-label{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:#FFF4E5;color:#C2410C;font-size:11.5px;font-weight:700}
+.routine-section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:12px;padding-top:8px}
+.routine-head h2{margin:2px 0 0;font-size:21px;font-weight:800;letter-spacing:-.03em;color:#191F28;word-break:keep-all}
+.rx-summary{margin:0;padding:14px 16px;border:1px solid #BAE6FD;border-radius:16px;background:#F0F9FF;font-size:15px;line-height:1.55;color:#333D4B;word-break:keep-all}
+.rx-summary b{color:#0284C7;font-weight:700}
 .cta-bar{position:sticky;bottom:0;z-index:10;margin:0 -16px -40px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(15,23,42,.08)}
 .retest:focus-visible,.teaser:focus-visible{outline:2px solid #3182F6;outline-offset:2px}
 .result-share{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
